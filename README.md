@@ -84,3 +84,20 @@ o nonexistent_user ilə cəhd edildikdə "'nonexistent_user' adlı istifadəçi 
 • Ardıcıl səhv girişlərdə 3-cü cəhddən sonra gecikmə və limit qoydum ki, avtomat yoxlamalar çətinləşsin.
 • Xəta mesajlarını eyniləşdirdim — istifadəçi yoxdursa da, şifrə səhvdirsə də eyni ümumi cavab qayıdır ki, kənar şəxs sistemdə hansı user-lərin olduğunu mesajlardan tuta bilməsin.
 • Ümumilikdə bu test mənə göstərdi ki, kiçik bir login formasında belə kiçik səhvlər (açıq şifrə, f-string SQL, fərqli xəta mesajı) birləşəndə bütün sistem üçün ciddi risk yaradır. Ona görə təhlükəsizliyi tək bir yoxlama ilə yox, bir neçə qatda qurmaq lazımdır.
+
+Zəif kod:
+<img width="900" height="499" alt="image" src="https://github.com/user-attachments/assets/24dee7e6-dc42-49f6-9009-67ab9c688be9" />
+<img width="900" height="497" alt="image" src="https://github.com/user-attachments/assets/68bb3ff5-88ee-4739-ada0-e55d3739f90a" />
+<img width="900" height="492" alt="image" src="https://github.com/user-attachments/assets/370fa1be-4e6c-49c8-9458-9a9a9f329eac" />
+<img width="900" height="491" alt="image" src="https://github.com/user-attachments/assets/bd88c01d-76af-44c4-b2e3-da14ae8292f9" />
+<img width="900" height="359" alt="image" src="https://github.com/user-attachments/assets/a6098bf8-1102-4cc9-a1e0-0e8dcf3a7941" />
+
+Düzəldilmiş kod:
+<img width="900" height="479" alt="image" src="https://github.com/user-attachments/assets/c2c79086-26b9-476a-a79e-98ae20d1cb0b" />
+<img width="900" height="483" alt="image" src="https://github.com/user-attachments/assets/369735e5-b878-4e15-86f0-db94172b1258" />
+<img width="900" height="494" alt="image" src="https://github.com/user-attachments/assets/4d57a4be-9c41-4def-b3de-6996aa52d43c" />
+<img width="900" height="495" alt="image" src="https://github.com/user-attachments/assets/b54c50c7-d5f7-4abf-8a48-6544f4a9c8f8" />
+<img width="900" height="479" alt="image" src="https://github.com/user-attachments/assets/7cca69e7-faac-4dee-bb7d-1af2456ef944" />
+<img width="900" height="318" alt="image" src="https://github.com/user-attachments/assets/4995d02e-5ae2-4a06-b062-79d9fda6f505" />
+
+
