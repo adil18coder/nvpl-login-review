@@ -12,6 +12,10 @@ Bu analiz yalnız öz lokal mühitimdə qurulmuş sınaq tətbiqi üzərində ap
 • OWASP Top 10: A03:2021 — Injection
 • İstifadəçidən gələn username və password dəyərləri heç bir filtrləmə və ya parametrləşdirmə olmadan birbaşa SQL sorğusunun içinə birləşdirilir. Nəticədə hücumçu SQL sintaksisini dəyişərək autentifikasiya yoxlamasını yan keçə bilir.
 • Sübut:
+<img width="900" height="53" alt="image" src="https://github.com/user-attachments/assets/94df1ec7-22a4-42d7-af31-710699e050f0" />
+<img width="900" height="598" alt="image" src="https://github.com/user-attachments/assets/6da31c1a-e9c7-4ee7-9ee9-eb050e6eda9e" />
+<img width="900" height="514" alt="image" src="https://github.com/user-attachments/assets/fcc8f5f3-568f-47b7-a466-693c4f0580fb" />
+
 • Giriş formasına username = admin' -- və ixtiyari şifrə daxil edildi.
 • Sistem şifrə tələb etmədən Super Admin səlahiyyəti ilə /dashboard panelinə giriş verdi.
 • Təsir: İcazəsiz şəxslərin Super Admin hesabına daxil olması, daxili paneldəki məlumatlara (admin@novapay.io, balans məlumatları) çıxış əldə etməsi və verilənlər bazasına təsir göstərməsi.
@@ -26,6 +30,8 @@ FINDING #02 — Plaintext / Hash-siz Şifrə Saxlama
 • OWASP Top 10: A02:2021 — Cryptographic Failures
 • Təsvir: İstifadəçi şifrələri təhlükəsiz kriptoqrafik hash alqoritmi (bcrypt, Argon2 və s.) ilə hash-lənmədən birbaşa açıq mətn kimi verilənlər bazasında saxlanılır.
 • Sübut:
+<img width="900" height="168" alt="image" src="https://github.com/user-attachments/assets/56853f86-b32d-421a-9618-c4ab57a4588f" />
+
 o Lokal SQLite verilənlər bazasındakı users cədvəli sorğulandıqda hesabların şifrələrinin açıq şəkildə (AdminSecret123!, AlicePass2026, qwerty123) göründüyü müəyyən edildi.
 • Təsir: Verilənlər bazası sızması (SQL injection, backup sızması və ya daxili çıxış) baş verdikdə hücumçu bütün istifadəçilərin şifrələrini dərhal oxuya bilər və başqa sistemlərdə təkrar istifadə olunan şifrələrlə əlavə hesabları ələ keçirə bilər.
 • Həll Yolu: Şifrələri heç vaxt açıq mətndə saxlamayın; qeydiyyat/yaratma zamanı bcrypt və ya Argon2 ilə hash-ləyin və yoxlama zamanı bcrypt.checkpw() istifadə edin.
@@ -41,6 +47,8 @@ ok = bcrypt.checkpw(password.encode("utf-8"), stored_hash)
 • OWASP Top 10: A07:2021 — Identification and Authentication Failures
 • Təsvir: /login ünvanına göndərilən uğursuz giriş cəhdlərinin sayına və sürətinə heç bir məhdudiyyət (rate limiting, gecikmə və ya anomal cəhdlərin bloklanması) tətbiq edilməyib. Həmçinin istifadəçilərə zəif və ya yayılmış şifrələrdən istifadə etməyə icazə verilir. Nəticədə hücumçu avtomatlaşdırılmış skript və şifrə siyahısı (wordlist) ilə qısa müddətdə giriş cəhdləri edərək hesabı ələ keçirə bilər.
 • Sübut:
+<img width="900" height="538" alt="image" src="https://github.com/user-attachments/assets/b41c3f2a-fa82-4a27-af29-f5125ae6326e" />
+
 o POST /login endpoint-inə admin istifadəçi adı üçün ardıcıl 15 fərqli şifrə sorğusu göndərildi və heç bir gecikmə və ya bloklanma olmadan HTTP 200 cavabı alındı.
 o Wordlist ilə bob hesabı üzərində aparılan avtomatlaşdırılmış yoxlama zamanı zəif şifrə (qwerty123) aşkarlandı və /dashboard yönləndirməsi (302) müşahidə edildi.
 • Təsir: İcazəsiz şəxslərin avtomatik şifrə yoxlama yolu ilə istifadəçi və ya inzibatçı hesablarına daxil olması, daxili paneldəki məlumatlara çıxış əldə etməsi.
@@ -53,6 +61,8 @@ o Wordlist ilə bob hesabı üzərində aparılan avtomatlaşdırılmış yoxlam
 • OWASP Top 10: A01:2021 — Broken Access Control / A07:2021 — Identification and Authentication Failures
 • Təsvir: Giriş zamanı sistemdə olmayan istifadəçi adı ilə mövcud istifadəçi adına səhv şifrə daxil edilməsi hallarında fərqli xəta mesajları qaytarılır. Bu, hücumçuya hansı istifadəçi adlarının (admin, alice, bob və s.) sistemdə qeydiyyatda olduğunu dəqiqləşdirməyə imkan verir.
 • Sübut:
+<img width="899" height="269" alt="image" src="https://github.com/user-attachments/assets/3f6a5726-fb38-40a2-853e-e0ac31371bbc" />
+
 o nonexistent_user ilə cəhd edildikdə "'nonexistent_user' adlı istifadəçi sistemdə mövcud deyil." mesajı, admin ilə səhv şifrə daxil edildikdə isə "İstifadəçi adı tapıldı, lakin daxil edilən şifrə yanlışdır." mesajı qaytarıldı.
 • Təsir: Sistemdəki real hesabların siyahısı toplanaraq sonrakı brute-force və ya phishing hücumları daha hədəfli və effektiv aparılır.
 • Həll Yolu: İstifadəçi adı tapılmadıqda və ya şifrə yanlış olduqda eyni, ümumi və məlumat sızdırmayan xəta mesajı qaytarılmalıdır.
